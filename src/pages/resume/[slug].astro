@@ -58,6 +58,13 @@ const d = project.data;
       </section>
     )}
 
+    {d.parts && (
+      <section class="block">
+        <h2>{d.parts.title}</h2>
+        <table class="tbl"><tbody>{d.parts.rows.map(([name, who, what]) => <tr><th>{name}<small>{who}</small></th><td>{what}</td></tr>)}</tbody></table>
+      </section>
+    )}
+
     {d.team.length > 0 && (
       <section class="block">
         <h2>Team &amp; my role</h2>

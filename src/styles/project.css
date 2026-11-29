@@ -34,6 +34,7 @@
   .tbl th { width: 34%; font-weight: 600; }
   .tbl td { color: var(--muted); }
   .tbl tr.me th { color: var(--accent); }
+  .tbl th small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
 
   .cards2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -70,7 +71,7 @@
   }
 
   /* Markdown-driven project pages */
-  .proj .prose { margin-top: 48px; font-size: 16.5px; line-height: 1.75; color: var(--muted); }
+  .proj .prose { margin-top: 56px; font-size: 16.5px; line-height: 1.75; color: var(--muted); }
   .proj .prose h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); margin: 56px 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
   .proj .prose h2:first-child { margin-top: 0; }
   .proj .prose h3 { font-size: 18px; letter-spacing: -0.02em; color: var(--fg); margin: 2em 0 .5em; }
@@ -110,6 +111,7 @@
 /* Inline architecture SVG copied from a project README (GoJob). Scoped so its classes never leak. */
 .proj .prose .arch { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin: 0 0 1.5em; overflow-x: auto; }
 .proj .prose .arch svg { display: block; width: 100%; min-width: 560px; max-width: 680px; height: auto; margin: 0 auto; }
+.proj .prose .arch.wide svg { min-width: 680px; max-width: 770px; }
 .arch text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; text-anchor: middle; dominant-baseline: central; }
 .arch .th { font-size: 14px; font-weight: 500; }
 .arch .ts { font-size: 12px; }
@@ -133,6 +135,12 @@
 .arch .arr.dash { stroke-dasharray: 5 4; }
 .arch .lbl { font-size: 11.5px; fill: var(--muted); }
 .arch .lbl.start { text-anchor: start; }
+/* Swimlane (Mission Reliability): lifelines, message labels, branch frame */
+.arch .life { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+.arch .msg { font-size: 12px; fill: var(--fg); }
+.arch .msg.start { text-anchor: start; }
+.arch .frame { fill: none; stroke: var(--muted); stroke-width: 0.75; stroke-dasharray: 4 3; }
+.arch .sect { font-size: 11.5px; font-weight: 600; fill: var(--accent); text-anchor: end; }
 
 /* End-to-end step strip (GoJob). Horizontal; on narrow screens it scrolls sideways instead of growing tall. */
 .proj .prose .flow { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin: 0 0 1.5em; overflow-x: auto; }

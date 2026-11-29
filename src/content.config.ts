@@ -23,6 +23,7 @@ const projects = defineCollection({
     lead: z.string().optional(),
     why: z.object({ title: z.string(), body: z.array(z.string()) }).optional(),
     callout: z.object({ title: z.string(), body: z.string().optional(), items: z.array(z.string()).default([]) }).optional(),
+    parts: z.object({ title: z.string(), rows: z.array(z.tuple([z.string(), z.string(), z.string()])) }).optional(),
     team: z.array(pair).default([]),
     stack: z.array(pair).default([]),
     challenges: z.array(pair).default([]),
