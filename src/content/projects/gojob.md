@@ -4,8 +4,8 @@ group: "Built Solo"
 subgroup: "Shipped Tools"
 order: 6
 description: "A local job-search workspace that decides which jobs are worth applying to and tailors the application, without inventing experience. Version 2 of JobLens, rebuilt around what three months of real job hunting taught me."
-cover: gojob_jd.webp
-thumb: gojob_cover.webp
+cover: gojob_resume.webp
+thumb: gojob_coach_card.webp
 tags: [ai_assisted, product_iteration, llm_workflow, ai_evals, claude_api, fastapi, nextjs, local_first]
 glance:
   - ["Role", "Sole PM & developer"]
@@ -49,6 +49,9 @@ phases:
   - ["v2 · GoJob 0.1 → 1.0 (Nov 2026)", ["Five steps on one page, backend rebuilt in Python", "Apply gate, tuning ceiling, traceable results, evaluation set"]]
   - ["Hardening (Nov 2026)", ["Prompts split into skill files", "Command line and subagent runner for use without an API key", "Tests, dependency audit and secret scanning in CI"]]
   - ["Next", ["Run the evaluation sets on every prompt or model change", "Turn real misses from my own search into new eval cases"]]
+gallery:
+  - { img: gojob_networking.webp, caption: "Target JD · networking messages", tag: "#networking" }
+  - { img: gojob_coach.webp, caption: "Interview coach · feedback on one answer", tag: "#story_bank" }
 links:
   - { label: "GoJob on GitHub", url: "https://github.com/maudes/gojob" }
   - { label: "JobLens v1 on GitHub", url: "https://github.com/maudes/job-hunt-ai" }
