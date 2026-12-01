@@ -54,6 +54,11 @@ links:
   - { label: "GitHub", url: "https://github.com/maudes/mission-reliability-project" }
   - { label: "Slides", url: "https://docs.google.com/presentation/d/1OGXcHpSyM5nTwTitZ5yXQvQ0uoZkcpfTF5sR_sCxuRk/edit?usp=sharing" }
 linkNote: "Open the field app on a phone or in a narrow window."
+gallery:
+  - { img: mission-reliability_map.jpg, caption: "Group detail · map view", tag: "#command_center" }
+  - { img: mission-reliability_verification.jpg, caption: "Verification queue", tag: "#human_review" }
+  - { img: mission-reliability_metrics.jpg, caption: "Reliability metrics", tag: "#metrics" }
+  - { img: mission-reliability_broadcast.webp, caption: "Urgent broadcast", tag: "#field_app" }
 ---
 
 ## How it works
