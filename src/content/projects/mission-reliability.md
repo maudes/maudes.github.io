@@ -4,8 +4,8 @@ group: "Built Solo"
 subgroup: "Domain Explorations"
 order: 8
 description: "A product concept and clickable prototype for what happens after a body-cam is flagged: a command center that verifies and acts on alerts, and a field app that lets officers report, respond and check their own device."
-cover: mission-reliability_cover.webp
-thumb: mission-reliability_field.jpg
+cover: mission-reliability_overview.webp
+thumb: mission-reliability_card.webp
 tags: [ai_assisted, ux_prototype, physical_security, alert_triage, iot, device_health]
 glance:
   - ["Role", "Sole PM & product designer"]
