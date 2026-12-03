@@ -20,7 +20,7 @@ Before a project is awarded, the client usually runs up to three rounds of reque
 |---|---|---|
 | **RFI** | Request for Information | The client checks what vendors can offer, so it can shortlist who to invite. |
 | **RFP** | Request for Proposal | The client shares its needs and asks the shortlisted vendors how they would build the product. |
-| **RFQ** | Request for Quotation | The specs are set, and the client asks for a firm price (unit cost, BOM, NRE) to compare vendors. |
+| **RFQ** | Request for Quotation | The specs are set, and the client asks for a firm price, covering unit cost, BOM and NRE (non-recurring engineering), to compare vendors. |
 
 Not every client runs all three. Some skip the RFI or merge the RFP and RFQ into one round.
 
@@ -120,7 +120,7 @@ The price gets refined round by round. In each round, the BU head reviews the Pn
   <a href="/assets/oem-flow-phase-2.webp" target="_blank"><img src="/assets/oem-flow-phase-2.webp" alt="Phase 2: award notice, commercial lock, reference design locked, and Gate 2 contracts signed" /></a>
 </figure>
 
-If the client picks us, we lock in the business here with a formal contract and PO. This step is mainly between the two sales teams.
+If the client picks us, we first get an award notice or LOI (letter of intent). An award isn't an order yet. Next comes the contract, and the real order only arrives with the PO (purchase order). The contract and the PO are separate steps, and when the PO comes depends on the client. This step is mainly between the two sales teams.
 
 > **Point of no return.** Once the contract is signed, there's basically no turning back. Every scope change after this costs money and time.
 
