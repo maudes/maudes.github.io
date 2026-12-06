@@ -47,8 +47,6 @@ links:
   - { label: "How an OEM project runs: from bidding to maintenance", url: "/blog/oem-from-bidding-to-maintenance/" }
   - { label: "Network 101: the brain of CPEs", url: "/blog/network-101-the-brain-of-cpes/" }
 linkNote: "Client and product names are withheld under NDA."
-gallery:
-  - { img: wifi7_mlo.webp, caption: "Wi-Fi 7 MLO: three bands, one link", tag: "#wifi_7" }
 ---
 
 ## How it fits together
