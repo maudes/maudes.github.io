@@ -41,7 +41,7 @@ const d = project.data;
     )}
 
     {d.lead && (
-      <section class="block"><h2>Overview</h2><p class="lead">{d.lead}</p></section>
+      <section class="block"><h2>Overview</h2>{d.lead.split('\n\n').map((t) => <p class="lead">{t}</p>)}</section>
     )}
 
     {(d.why || d.callout) && (
