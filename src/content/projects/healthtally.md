@@ -3,15 +3,15 @@ title: "HealthTally (formerly CarePilot)"
 group: "Built Solo"
 subgroup: "Domain Explorations"
 order: 7
-description: "A personal health tracker where the user decides how local their data stays. Phase 1 shipped a FastAPI + PostgreSQL core; Phase 2 redesigns login and storage for local-first use, with FHIR import and export."
-cover: HealthTally_dashboard.webp
-thumb: HealthTally_cover.webp
+description: "A personal health tracker where the user decides how local their data stays. Phase 1 shipped a FastAPI + PostgreSQL core; Phase 2 rebuilt login and storage for local-first use, added JSON and FHIR import and export, and redesigned the dashboard."
+cover: healthtally_hero.webp
+thumb: healthtally_card.webp
 tags: [ai_assisted, local_first, fhir, encryption, security, fastapi, sqlalchemy, pytest]
 glance:
   - ["Role", "Sole developer & PM"]
   - ["Period", "Jun 2025 – Present (Phase 1 → 2)"]
-  - ["Stack", "FastAPI, PostgreSQL, Streamlit"]
-  - ["Status", "Phase 1 shipped · Phase 2 in design"]
+  - ["Stack", "FastAPI, Streamlit, SQLCipher, FHIR"]
+  - ["Status", "Phase 2 built · hardening next"]
 lead: "Track blood pressure, heart rate, glucose and goals over time, and choose how far your health data travels: a passphrase-locked local vault, the cloud-assisted setup, or anything in between."
 why:
   title: "Why HealthTally?"
@@ -20,21 +20,21 @@ why:
     - "The competition showed the problem from the system side. HealthTally looks at it from the individual’s side: if people are to carry their own health data between providers, they need a place to keep it that they trust, and a standard format to take it out."
 callout:
   title: "From a promise to a property"
-  body: "Phase 1 built the place: records, goals and trend charts behind an email-code login. But it ran on a cloud database and a cloud token store, so “your data stays yours” was only a promise. Phase 2 makes it a property: login, token store and data storage become three independent switches, and the only thing that ever leaves the machine is an email code or a file the user exports."
+  body: "Phase 1 built the place: records, goals and trend charts behind an email-code login. But it ran on a cloud database and a cloud token store, so “your data stays yours” was only a promise. Phase 2 made it a property: login, token store and data storage became three independent switches, and the only things that can leave the machine are an email code, if email login is on, and a file the user exports."
 stack:
-  - ["Screens", "Streamlit · planned: setup wizard, settings page"]
-  - ["Backend", "FastAPI, SQLAlchemy, Pydantic, SMTP"]
-  - ["Database", "PostgreSQL + Alembic · planned: SQLite + SQLCipher"]
-  - ["Auth", "JWT (PyJWT), email OTP · planned: Argon2id passphrase"]
-  - ["Token store", "Redis (Upstash) · planned: local store"]
-  - ["Standards", "Planned: HL7 FHIR Bundle (Observation)"]
-  - ["Analytics", "pandas, matplotlib"]
-  - ["DevOps & testing", "uv, Makefile, multi-env config, optional Docker; pytest"]
+  - ["Screens", "Streamlit: card-style Home, Records, Statistics, setup wizard, tabbed settings"]
+  - ["Backend", "FastAPI, SQLAlchemy, Pydantic, SMTP; a config service picks engines at runtime"]
+  - ["Database", "PostgreSQL + Alembic, or SQLite + SQLCipher as the encrypted local vault"]
+  - ["Auth", "Passphrase (Argon2id, AES-GCM key wrapping) or email OTP + JWT (PyJWT); step-up checks"]
+  - ["Token store", "Upstash Redis, or LocalKV on SQLite"]
+  - ["Standards", "HL7 FHIR R4B Bundle of Observations, via fhir.resources"]
+  - ["Analytics", "pandas, Altair"]
+  - ["DevOps & testing", "uv, Makefile, multi-env config, optional Docker; 238 pytest tests"]
 challenges:
   - ["Three switches, one codebase", "A config service picks the login method, token store and database at runtime, so the health APIs never know whether data sits in PostgreSQL or a local encrypted file."]
-  - ["Encryption without a stored password", "The vault key is derived from the passphrase with Argon2id. No password hash is kept: a wrong passphrase simply fails to open the file."]
-  - ["One way out", "Export is the only path where data leaves, so it is the most guarded: an email code with an expiry, a try limit and a lock."]
-  - ["Speaking a clinical standard", "Blood pressure, heart rate, temperature, SpO2 and glucose map to FHIR Observation resources, with codes checked against the official tables."]
+  - ["Encryption without a stored password", "One random key encrypts the database. It is stored wrapped twice, under keys derived with Argon2id from the passphrase and from the recovery key. A wrong passphrase simply fails to unwrap it, and changing the passphrase never re-encrypts the data."]
+  - ["One way out", "Export is the only path where data leaves, so it is the most guarded: a fresh second check for every export, an email code or, in a vault without email, the passphrase."]
+  - ["Speaking a clinical standard", "Blood pressure, heart rate, temperature, SpO2 and glucose map to FHIR Observation resources, with codes checked against the official tables. Import reads vital signs only and writes all or nothing."]
 decisions:
   - ["Why three independent switches?", "Privacy needs differ. Separate switches let each user pick their own trade-off instead of one all-or-nothing “offline mode”."]
   - ["Why keep the cloud setup?", "Phase 2 builds on Phase 1 instead of replacing it. The cloud setup becomes one preset, so nothing that works today breaks."]
@@ -42,16 +42,19 @@ decisions:
 phases:
   - ["Phase 1 · Core, as CarePilot (Sep 2025)", ["Daily records, history, goals, trend charts", "Email OTP + JWT login, FastAPI + PostgreSQL, pytest", "Written entirely by hand, without AI assistance"]]
   - ["Hardening (Nov 2026)", ["uv + Makefile as the main setup, Docker made optional", "Replaced python-jose with PyJWT, upgraded packages with known vulnerabilities"]]
-  - ["Phase 2 · Local-first + FHIR (current)", ["Setup wizard with four presets and a settings page", "Encrypted SQLite vault, verification tiers, idle auto-lock", "FHIR Bundle import and export", "Claude Code joins the workflow"]]
-  - ["Next · Phase 3", ["MQTT ingest from home devices", "Pet health tracking", "Opt-in third-party integrations, off by default"]]
+  - ["Phase 2 · Local-first + FHIR (Dec 2026)", ["Setup wizard with four presets, tabbed settings, one Sign in page", "Encrypted vault with key wrapping, step-up checks, attempt limits, idle lock", "JSON and FHIR Bundle import and export", "Card-style Home, Records and Statistics; stays signed in on reload", "Claude Code joins the workflow"]]
+  - ["Next", ["Shorter token lifetime in local modes; migrations run at startup after a backup", "Validate FHIR exports with the official HL7 validator", "Phase 3: MQTT device ingest, pet health, opt-in third-party integrations"]]
 links:
   - { label: "HealthTally on GitHub", url: "https://github.com/maudes/healthtally" }
   - { label: "Phase 1 demo", url: "https://www.youtube.com/watch?v=vUQTXPYX7bw" }
+gallery:
+  - { img: healthtally_data.webp, caption: "Profile & Settings · export and import as JSON or FHIR", tag: "#phase_2" }
+  - { img: healthtally_v1_goal.webp, caption: "Phase 1, as CarePilot · the goal page", tag: "#phase_1" }
 ---
 
 ## End to end
 
-One session, from first run to taking the data out. Phase 1 covers the highlighted steps; the sections below walk through the three that Phase 2 adds.
+One session, from first run to taking the data out. Phase 1 covers the highlighted steps; Phase 2 added the other three, walked through below.
 
 <div class="flow" role="img" aria-label="Five steps: Set up, Sign in, Record, Review, Export. Record and Review exist in Phase 1. All steps run on three independent options: login, token store and data storage.">
 <div class="flow-steps">
@@ -59,7 +62,7 @@ One session, from first run to taking the data out. Phase 1 covers the highlight
 <div class="flow-step"><b>2 · Sign in</b><span>Email code, or unlock the vault with a passphrase</span></div>
 <div class="flow-step v1"><b>3 · Record</b><span>Blood pressure, heart rate, glucose, SpO2</span><em>Phase 1</em></div>
 <div class="flow-step v1"><b>4 · Review</b><span>History, goals, trend charts</span><em>Phase 1</em></div>
-<div class="flow-step"><b>5 · Export</b><span>JSON or FHIR, after an email code</span></div>
+<div class="flow-step"><b>5 · Export</b><span>JSON or FHIR, after a second check</span></div>
 </div>
 <div class="flow-shared">Three independent options · login · token store · data storage</div>
 </div>
@@ -69,18 +72,19 @@ One session, from first run to taking the data out. Phase 1 covers the highlight
 | Choice | What it costs | Why I accept it |
 |---|---|---|
 | Key derived from the passphrase | Forget it without the recovery key and the data is gone | Any recovery path that bypasses the passphrase could also be used by someone else |
-| Email required in every setup | “Local-only” still needs SMTP for sensitive actions | A second factor exactly where data can leave or be overwritten |
-| Shorter tokens and idle lock in local modes | Signing in more often | A dashboard can sit open on a shared screen at home |
+| Email optional in a local vault | Without email, the passphrase is the only second check | A local vault can run with no network at all |
+| Tokens stay in the dashboard process | Restarting the dashboard signs everyone out | The browser only holds a random session id, never a token |
+| Idle lock after 15 minutes | Signing in again more often | A dashboard can sit open on a shared screen at home |
 | Third-party features opt-in, per feature | Fewer integrations out of the box | The local-only promise stays true unless the user turns a feature on |
 
 ## Architecture
 
-One backend, three switches. Green parts exist today; purple parts are the Phase 2 design.
+One backend, three switches. Green parts came with Phase 1; purple parts were added in Phase 2.
 
 <figure class="arch">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 700" role="img" aria-labelledby="cp-arch-t cp-arch-d">
 <title id="cp-arch-t">HealthTally system architecture</title>
-<desc id="cp-arch-d">The Streamlit dashboard calls a FastAPI backend with four parts: auth gate, health APIs, config API and data import and export. Below it are three independent options set by config: login (email code, passphrase, or both), token store (Upstash Redis or a local store) and data storage (PostgreSQL or encrypted SQLite). A verified email is required in every setup. Export, import and storage changes need an email code step-up, and the only data that leaves is a JSON or FHIR file.</desc>
+<desc id="cp-arch-d">The Streamlit dashboard calls a FastAPI backend with four parts: auth gate, health APIs, config API and data import and export. Below it are three independent options set by config: login (email code, passphrase, or both), token store (Upstash Redis or a local store) and data storage (PostgreSQL or encrypted SQLite). Email is needed only when email login is on. Export, import and storage changes need a second check, an email code or the passphrase, and the only data that leaves is a JSON or FHIR file.</desc>
 <defs><marker id="cp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" class="arr-head" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
 <g class="gray"><rect x="200" y="20" width="280" height="56" rx="8"/>
 <text class="th" x="340" y="40">Streamlit dashboard</text>
@@ -119,26 +123,26 @@ One backend, three switches. Green parts exist today; purple parts are the Phase
 <g class="purple"><rect x="415" y="423" width="205" height="52" rx="8"/>
 <text class="th" x="517" y="440">SQLite + SQLCipher</text><text class="ts" x="517" y="458">Local file, encrypted</text></g>
 <text class="th" x="56" y="504" style="text-anchor:start;fill:#2C2C2A">Email</text>
-<text class="ts" x="56" y="522" style="text-anchor:start;fill:#5F5E5A">Every setup</text>
+<text class="ts" x="56" y="522" style="text-anchor:start;fill:#5F5E5A">If email login is on</text>
 <g class="purple"><rect x="190" y="487" width="430" height="52" rx="8"/>
-<text class="th" x="405" y="504">Verified email + SMTP</text><text class="ts" x="405" y="522">Sends codes only, never health data</text></g>
+<text class="th" x="405" y="504">Email + SMTP</text><text class="ts" x="405" y="522">Sends codes only, never health data</text></g>
 <path class="arr" d="M631 172 L662 172 L662 618 L642 618" marker-end="url(#cp-arrow)"/>
 <line class="arr" x1="495" y1="590" x2="495" y2="543" marker-end="url(#cp-arrow)"/>
 <g class="purple"><rect x="350" y="590" width="290" height="56" rx="8"/>
-<text class="th" x="495" y="610">Email code step-up</text><text class="ts" x="495" y="628">Export, import, storage switch</text></g>
+<text class="th" x="495" y="610">Second check (step-up)</text><text class="ts" x="495" y="628">Email code or passphrase</text></g>
 <line class="arr" x1="350" y1="618" x2="322" y2="618" marker-end="url(#cp-arrow)"/>
 <g class="gray"><rect x="40" y="590" width="280" height="56" rx="8"/>
 <text class="th" x="180" y="610">Data file</text><text class="ts" x="180" y="628">JSON or FHIR · the only way out</text></g>
 <g class="teal"><rect x="40" y="672" width="12" height="12" rx="2"/></g>
-<text class="ts" x="60" y="678" style="text-anchor:start;fill:var(--muted)">Phase 1 · built</text>
+<text class="ts" x="60" y="678" style="text-anchor:start;fill:var(--muted)">Phase 1</text>
 <g class="purple"><rect x="180" y="672" width="12" height="12" rx="2"/></g>
-<text class="ts" x="200" y="678" style="text-anchor:start;fill:var(--muted)">Phase 2 · designed</text>
+<text class="ts" x="200" y="678" style="text-anchor:start;fill:var(--muted)">Phase 2</text>
 </svg>
 </figure>
 
 ## Step 1 · Set up
 
-The first-run wizard offers four presets, and the settings page can change any option later. Encrypted storage forces passphrase login, because an email code cannot derive the key. The wizard only answers on the machine itself, needs a one-time code the server prints, and closes when setup is done.
+The first-run wizard offers four presets, and the settings page can change any option later. Encrypted storage forces passphrase login, because an email code cannot derive the key. Email is optional when the passphrase is the only login. The wizard only answers on the machine itself, needs a one-time code the server prints, shows the recovery key once, and closes when setup is done.
 
 | Preset | Login | Token store | Data storage |
 |---|---|---|---|
@@ -149,7 +153,7 @@ The first-run wizard offers four presets, and the settings page can change any o
 
 ## Step 2 · Sign in
 
-With encrypted storage the service starts locked until the passphrase opens the file. Each wrong attempt waits longer.
+With encrypted storage the service starts locked until the passphrase unwraps the data key. Each wrong attempt waits longer, and after 15 idle minutes the vault locks again.
 
 ```mermaid
 sequenceDiagram
@@ -163,17 +167,17 @@ sequenceDiagram
   U->>S: Passphrase
   S->>F: Unlock
   Note over F: Argon2id derives the key
-  F->>E: Key + test read
-  alt Read succeeds
+  F->>E: Unwrap data key, open file
+  alt Key unwraps
     F-->>S: Unlocked, session token
-  else Read fails
+  else Wrong passphrase
     F-->>S: Wrong passphrase, wait longer each time
   end
 ```
 
 ## Step 5 · Export, and who checks what
 
-The check matches the risk: an email code for anything that moves data, the passphrase for credentials, an active session for low-risk switches. In an email-only setup, the passphrase tier falls back to an email code.
+The check matches the risk: an email code for anything that moves data, the passphrase for credentials, an active session for low-risk switches. In an email-only setup, the passphrase tier falls back to an email code; in a vault with email login off, the email-code tier asks for the passphrase.
 
 | Verification | Actions |
 |---|---|
@@ -181,7 +185,7 @@ The check matches the risk: an email code for anything that moves data, the pass
 | Current passphrase | Change passphrase, change login methods |
 | Active session | Switch token store |
 
-Export runs like this (5 minutes, 3 tries and a 30-minute lock are proposed defaults):
+Export with email login on runs like this (5 minutes, 3 tries and a 30-minute lock are the defaults, all in the settings file):
 
 ```mermaid
 sequenceDiagram
