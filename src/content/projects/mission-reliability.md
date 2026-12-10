@@ -4,8 +4,8 @@ group: "Built Solo"
 subgroup: "Domain Explorations"
 order: 8
 description: "A product concept and clickable prototype for what happens after a body-cam is flagged: a command center that verifies and acts on alerts, and a field app that lets officers report, respond and check their own device."
-cover: mission-reliability_overview.webp
-thumb: mission-reliability_card.webp
+cover: mission-reliability-hero.webp
+thumb: mission-reliability-thumb.webp
 tags: [ai_assisted, ux_prototype, physical_security, alert_triage, iot, device_health]
 glance:
   - ["Role", "Sole PM & product designer"]
@@ -55,10 +55,10 @@ links:
   - { label: "Slides", url: "https://docs.google.com/presentation/d/1OGXcHpSyM5nTwTitZ5yXQvQ0uoZkcpfTF5sR_sCxuRk/edit?usp=sharing" }
 linkNote: "Open the field app on a phone or in a narrow window."
 gallery:
-  - { img: mission-reliability_map.jpg, caption: "Group detail · map view", tag: "#command_center" }
-  - { img: mission-reliability_verification.jpg, caption: "Verification queue", tag: "#human_review" }
-  - { img: mission-reliability_metrics.jpg, caption: "Reliability metrics", tag: "#metrics" }
-  - { img: mission-reliability_broadcast.webp, caption: "Urgent broadcast", tag: "#field_app" }
+  - { img: mission-reliability-map.jpg, caption: "Group detail · map view", tag: "#command_center" }
+  - { img: mission-reliability-verification.jpg, caption: "Verification queue", tag: "#human_review" }
+  - { img: mission-reliability-metrics.jpg, caption: "Reliability metrics", tag: "#metrics" }
+  - { img: mission-reliability-broadcast.webp, caption: "Urgent broadcast", tag: "#field_app" }
 ---
 
 ## How it works
