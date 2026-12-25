@@ -3,7 +3,7 @@ title: "Maude's Library"
 group: "Built Solo"
 subgroup: "Shipped Tools"
 order: 6.5
-description: "A personal reading log that turns a Notion database into a self-updating static site, and my first project built end to end with AI."
+description: "A personal reading log that turns a Notion database into a self-updating static site, and the first product I took from idea to live site with AI."
 cover: library_taste.webp
 thumb: library_card.webp
 tags: [ai_assisted, personal_knowledge, passive_social, notion_api, static_site, github_actions, figma_mcp]
@@ -22,7 +22,7 @@ callout:
   title: "Scope"
   items:
     - "v1: one place for reading records, taste, reading notes and doodles. No accounts and no social features yet."
-    - "My first project built fully with AI: I designed it and set the rules, and Claude wrote the code and tests."
+    - "The first product I shipped end to end with AI: I designed it and set the rules, and Claude wrote the code and tests."
     - "Next: shareable library cards, the start of the passive social layer."
 stack:
   - ["Design", "Figma, handed to Claude through Figma MCP as a design guideline"]
