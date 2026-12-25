@@ -3,8 +3,8 @@ title: "Wi-Fi 7 Fibre Gateway"
 group: "Led with Teams"
 order: 0.5
 description: "A Wi-Fi 7 tri-band, 10 Gbit/s fibre home gateway for a Tier-1 European ISP, now on sale. I owned the software delivery and the certification track."
-cover: wifi7_gateway.webp
-thumb: wifi7_mlo.webp
+cover: wifi7-gateway-hero-sand.webp
+thumb: wifi7-gateway-card-sand.webp
 tags: [cpe, wifi_7, odm, certification, delivery, broadband]
 glance:
   - ["Role", "Software Product Manager"]
