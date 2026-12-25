@@ -27,7 +27,7 @@ callout:
 stack:
   - ["Design", "Figma, handed to Claude through Figma MCP as a design guideline"]
   - ["Build", "Python site generator, Jinja2 templates, light browser JS"]
-  - ["Data", "Notion API (books), YAML and Markdown (genres, to-read list, posts)"]
+  - ["Data", "Notion API (books), YAML and Markdown (genres, read-next picks, posts)"]
   - ["Enrichment", "Google Books and Open Library (covers and ISBNs, cached in the repo)"]
   - ["Quality", "pytest and a PII/secret scan, run in a pre-push hook and in CI"]
   - ["Deploy", "GitHub Actions to GitHub Pages; Google Analytics on the live site"]
@@ -55,7 +55,7 @@ structure: |
   │   ├── notion_source.py  # read and validate Notion rows
   │   ├── enrich.py         # covers and ISBNs, cached
   │   ├── stats.py          # counts, ratings, rankings
-  │   ├── taste.py          # genre ratio, to-read, read next
+  │   ├── taste.py          # genre ratio, favourites, read next
   │   ├── posts.py          # reading notes (Markdown)
   │   ├── doodles.py        # drawing series and thumbnails
   │   └── render.py         # Jinja2 to static HTML
@@ -79,7 +79,7 @@ Two views of the same system: the **stack** (what it is built from) and the **fl
 <figure class="arch">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 496" role="img" aria-labelledby="lib-stack-t lib-stack-d">
 <title id="lib-stack-t">Maude's Library stack</title>
-<desc id="lib-stack-d">Six layers from top to bottom. Design: Figma and Figma MCP give Claude a design guideline. Build: Claude writes the Python site generator, Jinja2 templates, JavaScript and tests in a local project folder. Data and services: a Notion database of books, YAML and Markdown files for genres, the to-read list and posts, and covers and ISBNs from Google Books with Open Library as fallback. Quality gate in three layers: CLAUDE.md rules in every chat, a pre-push hook that runs the PII scan and pytest, and GitHub Actions running the same checks again. Deploy: GitHub Actions builds monthly and on every push, and publishes to GitHub Pages as a static site. In the browser: Google Analytics and a YouTube playlist load on the live page.</desc>
+<desc id="lib-stack-d">Six layers from top to bottom. Design: Figma and Figma MCP give Claude a design guideline. Build: Claude writes the Python site generator, Jinja2 templates, JavaScript and tests in a local project folder. Data and services: a Notion database of books, YAML and Markdown files for genres, read-next picks and posts, and covers and ISBNs from Google Books with Open Library as fallback. Quality gate in three layers: CLAUDE.md rules in every chat, a pre-push hook that runs the PII scan and pytest, and GitHub Actions running the same checks again. Deploy: GitHub Actions builds monthly and on every push, and publishes to GitHub Pages as a static site. In the browser: Google Analytics loads on the live page.</desc>
 <defs><marker id="lib-stack-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" class="arr-head" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
 <text class="lbl start" x="20" y="48">Design</text>
 <g class="purple"><rect x="120" y="20" width="540" height="56" rx="8"/>
@@ -97,7 +97,7 @@ Two views of the same system: the **stack** (what it is built from) and the **fl
 <text class="ts" x="205" y="218">books</text></g>
 <g class="gray"><rect x="305" y="180" width="170" height="56" rx="8"/>
 <text class="th" x="390" y="198">YAML + Markdown</text>
-<text class="ts" x="390" y="218">genres · to-read · posts</text></g>
+<text class="ts" x="390" y="218">genres · picks · posts</text></g>
 <g class="gray"><rect x="490" y="180" width="170" height="56" rx="8"/>
 <text class="th" x="575" y="198">Covers &amp; ISBNs</text>
 <text class="ts" x="575" y="218">Google Books, Open Library</text></g>
@@ -123,7 +123,7 @@ Two views of the same system: the **stack** (what it is built from) and the **fl
 <line class="arr" x1="390" y1="396" x2="390" y2="418" marker-end="url(#lib-stack-arrow)"/>
 <text class="lbl start" x="20" y="448">In the browser</text>
 <g class="gray"><rect x="120" y="420" width="540" height="56" rx="8"/>
-<text class="th" x="390" y="438">Google Analytics · YouTube playlist</text>
+<text class="th" x="390" y="438">Google Analytics</text>
 <text class="ts" x="390" y="458">loaded by the live page</text></g>
 </svg>
 </figure>
@@ -133,7 +133,7 @@ Two views of the same system: the **stack** (what it is built from) and the **fl
 <figure class="arch">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 504" role="img" aria-labelledby="lib-flow-t lib-flow-d">
 <title id="lib-flow-t">How a change reaches the live site</title>
-<desc id="lib-flow-d">A design from Figma MCP goes to Claude, who edits the code under the CLAUDE.md rules. A pre-push hook runs the PII scan and pytest; on failure the change goes back to Claude, on success it is pushed. GitHub Actions runs the same checks on every push and on a monthly schedule; on failure nothing is deployed. On success build.py reads the Notion database, the YAML and Markdown files, and covers and ISBNs from Google Books with Open Library as fallback. It commits newly found covers back to the repo and publishes the static site to GitHub Pages, where the browser loads Analytics and the YouTube playlist on play.</desc>
+<desc id="lib-flow-d">A design from Figma MCP goes to Claude, who edits the code under the CLAUDE.md rules. A pre-push hook runs the PII scan and pytest; on failure the change goes back to Claude, on success it is pushed. GitHub Actions runs the same checks on every push and on a monthly schedule; on failure nothing is deployed. On success build.py reads the Notion database, the YAML and Markdown files, and covers and ISBNs from Google Books with Open Library as fallback. It commits newly found covers back to the repo and publishes the static site to GitHub Pages, where the browser loads Google Analytics.</desc>
 <defs><marker id="lib-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" class="arr-head" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
 <g class="purple"><rect x="40" y="36" width="160" height="56" rx="8"/>
 <text class="th" x="120" y="54">Design</text>
@@ -176,7 +176,7 @@ Two views of the same system: the **stack** (what it is built from) and the **fl
 <text class="ts" x="115" y="330">Google Books, Open Library</text></g>
 <g class="gray"><rect x="30" y="354" width="170" height="56" rx="8"/>
 <text class="th" x="115" y="372">YAML + Markdown</text>
-<text class="ts" x="115" y="392">genres · to-read · posts</text></g>
+<text class="ts" x="115" y="392">genres · picks · posts</text></g>
 <path class="arr" d="M200 258H224V320"/>
 <path class="arr" d="M200 382H224V320"/>
 <line class="arr" x1="200" y1="320" x2="248" y2="320" marker-end="url(#lib-flow-arrow)"/>
@@ -194,6 +194,6 @@ Two views of the same system: the **stack** (what it is built from) and the **fl
 <line class="arr" x1="570" y1="410" x2="570" y2="436" marker-end="url(#lib-flow-arrow)"/>
 <g class="gray"><rect x="480" y="438" width="180" height="56" rx="8"/>
 <text class="th" x="570" y="456">In the browser</text>
-<text class="ts" x="570" y="476">Analytics · YouTube on play</text></g>
+<text class="ts" x="570" y="476">Google Analytics</text></g>
 </svg>
 </figure>
