@@ -239,6 +239,14 @@ const groups = [...new Set(projects.map((p) => p.group))];
   .pcard b { font-size: 15px; letter-spacing: -0.01em; }
   .ptags { margin: 0; display: flex; flex-wrap: wrap; column-gap: 6px; font-size: 12.5px; line-height: 1.5; height: 1.5em; overflow: hidden; color: var(--accent); }
   .ptags span { white-space: nowrap; }
+  /* Image, title and tags sit on shared rows, so cards in one row line up even when a title wraps. */
+  @supports (grid-template-rows: subgrid) {
+    .pgrid { row-gap: 0; margin-bottom: -16px; }
+    .pcard { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; margin-bottom: 16px; }
+    .pcard > div { display: contents; }
+    .pcard b { padding: 14px 16px 4px; }
+    .ptags { padding: 0 16px 16px; align-self: start; box-sizing: content-box; }
+  }
   .ptags .ai { font-weight: 600; }
 
   .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 40px; }
