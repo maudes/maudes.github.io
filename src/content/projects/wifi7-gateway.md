@@ -1,8 +1,8 @@
 ---
-title: "Wi-Fi 7 Fibre Gateway"
+title: "Wi-Fi 7 XGS-PON Gateway"
 group: "Led with Teams"
 order: 0.5
-description: "A Wi-Fi 7 tri-band, 10 Gbit/s fibre home gateway for a Tier-1 European ISP, now on sale. I owned the software delivery and the certification track."
+description: "A Wi-Fi 7 tri-band XGS-PON home gateway for a Tier-1 European ISP, now on sale. I owned the software delivery and the certification track."
 cover: wifi7-gateway-hero-sand.webp
 thumb: wifi7-gateway-card-sand.webp
 tags: [cpe, wifi_7, odm, certification, delivery, broadband]
@@ -11,36 +11,29 @@ glance:
   - ["Client", "Tier-1 European ISP"]
   - ["Period", "Nov 2025 – Present"]
   - ["Status", "On sale to subscribers"]
-lead: "A home gateway for the ISP's 10 Gbit/s fibre plan: Wi-Fi 7 tri-band with multi-link operation and an eco mode. As the ODM, we delivered the device, its firmware and the APIs the ISP's existing app needs to control it; the app itself is the ISP's.\n\nAs the single software owner toward the ISP, I took over a program that had been reset more than once, delivered 5 milestones on schedule in 6 months, took BBF.247 from booking to certificate in about 2.5 months, and shipped the gateway to subscribers."
+lead: "A home gateway for the ISP's 10 Gbit/s fibre plan: Wi-Fi 7 tri-band with multi-link operation and an eco mode. As the ODM, we delivered the device, its firmware and the APIs the ISP's existing app needs to control it; the app itself is the ISP's.\n\nAs the single software owner toward the ISP, I took over a program that had been reset more than once, delivered 5 milestones on schedule in 6 months, earned the BBF.247 certificate in about 2.5 months from booking and the Wi-Fi 7 certificate after a hard first run, and shipped the gateway to subscribers."
 parts:
   title: "Who owned what"
   rows:
     - ["Gateway firmware", "ODM · my scope", "Wi-Fi 7 tri-band with MLO, eco mode, and platform software releases against the agreed milestones"]
     - ["Device APIs", "ODM · my scope", "The APIs the ISP's app calls to configure the gateway, list connected devices and switch eco mode, based on the information the client listed"]
-    - ["Certification", "ODM · my scope", "BBF.247 end to end, plus software compliance for the European Accessibility Act (EAA) and other required certifications"]
+    - ["Certification", "ODM · my scope", "BBF.247 and Wi-Fi 7 certification end to end, plus software compliance for the European Accessibility Act (EAA), which another owner filed together with CE"]
     - ["Subscriber app", "ISP", "Already existed on the ISP side. Subscribers use it to control the gateway remotely through our APIs"]
     - ["Commercial launch", "ISP", "Plans, pricing and retail"]
-callout:
-  title: "The trade-off"
-  body: "The ISP's security team required removing every UART interface from the product to meet its compliance policy. That took away the simplest way to troubleshoot a unit, and testing had relied on opening each one to reach it. Keeping UART was not possible, so we needed another way in. I introduced MAC-based authentication that opens SSH access on authorized units: the ISP stays compliant and we can still troubleshoot remotely."
 challenges:
-  - ["Specs that grow, with no PM on the other side", "The client's spec was not final and kept growing during development. It reached us through the client's own contact and our R&D team, with no product-manager conversation in between, plus a language barrier. For auto channel selection the client had its own design, we built to our reading of it, and the two did not match. It is still being fine-tuned."]
-  - ["A three-party certification loop", "A local lab in Taiwan can run pre-tests but cannot issue the BBF.247 certificate. The authorized lab in the US can. So every failure travelled from the US lab, to us, to the local lab and back, each hop adding days."]
-  - ["A lab error that cost two weeks", "After the first attempt, we debugged communication and firmware OTA test builds, and the tests could not be rolled back. Only then did we find that the local lab had missed one case."]
-  - ["A schedule nobody trusted", "The program had been reset more than once before I joined. I re-baselined the milestones with the client and engineering, then delivered 5 of them on schedule within 6 months."]
-  - ["Wi-Fi mesh performance, still open", "Throughput between the gateway and its booster drops with several boosters or when a client roams. We are debugging it with the chipset vendor, and it is not solved yet."]
+  - ["A reset schedule and a spec that kept growing", "The program had been reset more than once before I joined, and the client's spec was not final: it kept growing during development and reached us through the client's contact and our R&D team, with no product-manager conversation in between and a language barrier on top. For auto channel selection, we built to our reading of the client's own design and the two did not match. It is still being fine-tuned."]
+  - ["Certification through labs that misread the scope", "A local lab in Taiwan can pre-test but cannot issue the BBF.247 certificate. Only the authorized lab in the US can, and a failed run there produces a fail report. After the Taiwan lab passed everything, two cases still failed in the US: they had been tested the wrong way, so what the certification really requires was never covered. EAA, filed with CE by another owner, showed the same pattern, with many failures coming from scope the lab had misunderstood."]
+  - ["A chipset on R1, a test plan on R2", "Wi-Fi 7 R2 runs alongside R1 and becomes mandatory at the end of 2026. Our chipset only supports R1, but the compliance team that filed for us likely ticked R2 across the board, and we only found out when one part kept failing and the lab said it was testing R2. We had applied just before the cutover, so R1 was still allowed, but the lab's environment had already moved to R2 with no R1 setup left."]
+  - ["UART removed, troubleshooting still needed", "The ISP's security team required removing every UART interface to meet its compliance policy. That took away the simplest way to troubleshoot a unit, and testing had relied on opening each one to reach it. The factory has to meet the same requirement, yet its final whole-unit check and any later client request still need a way in."]
 contributions:
-  - ["Client-facing delivery", "Single software owner toward the ISP: milestones and release scope, plus the release notes, reports and troubleshooting communication that let the ISP follow and understand every build. In an ODM program that also means product, project, compliance and cost for anything software."]
-  - ["Certification", "Ran BBF.247 end to end, from booking to certificate in about 2.5 months. For EAA compliance, pre-screened line items with engineering and cleared two-thirds of the failed items before retest."]
-  - ["Secure remote troubleshooting", "Replaced the removed UART access with MAC-authenticated SSH, then extended it to production-line debugging."]
-decisions:
-  - ["Take the PM hat back", "With software, schedule, compliance and cost all on me, I cannot go through thousands of spec lines with the engineers. So I watch the work, and when something looks off track or short of what the client needs, I pull it out, align with the client first, and tell R&D the few points to watch. It feels like over-checking, but it gets the right feature built."]
-  - ["Clear it locally, then submit once", "Every run at the authorized lab costs time, so resubmitting just to see what fails is pointless. After the miss, I stopped submitting and cleared the failures in-house for about two weeks, then sent a unit I expected to pass in one run. It did, in about two more weeks. I also registered on the lab's platform myself, so failures come back to one owner."]
-  - ["Extend remote troubleshooting to the factory", "Issues the ISP finds in the field also show up at the factory. The factory has to meet the client's security requirements too, so UART is gone there as well. Any later problem or change request would then need either a remote way in or opening up the unit. I extended the same secure remote method to the production lines, so we can troubleshoot without disassembly."]
+  - ["Re-baselined the plan, and took the PM hat back", "Re-baselined the milestones with the client and engineering and delivered 5 on schedule within 6 months. I cannot review thousands of spec lines with R&D, so I watch the work, pull out anything off track, align with the client first, and tell R&D the points to watch."]
+  - ["Ran BBF.247 end to end", "Booked and ran the whole process, about 2.5 months to the certificate. After the fail report I spent about two weeks correcting the test method with the Taiwan lab and resubmitted only when I expected a pass. For EAA, I traced the failures to misread scope and cleared two-thirds of the failed items before retest."]
+  - ["Certified Wi-Fi 7 at R1 inside an R2 lab", "Ran Wi-Fi 7 certification end to end. I agreed with the lab, then the chipset vendor, then both together, to run R1 features in the R2 environment and certify at R1. Daily checks and test synchronization with the vendor cleared the failures, about 1.5 months late."]
+  - ["MAC-authenticated SSH, from R&D to the factory", "Introduced MAC-based authentication that opens SSH on authorized units, so the ISP stays compliant and we can troubleshoot remotely without disassembly. I extended the same method to the production lines."]
 phases:
   - ["Reset", ["Inherited the program after prior schedule resets", "Re-baselined milestones with the client"]]
   - ["Stabilize", ["5 milestones on schedule within 6 months", "Remote firmware testing"]]
-  - ["Certify", ["BBF.247 certificate obtained, about 2.5 months at the authorized lab", "EAA compliance"]]
+  - ["Certify", ["BBF.247 certificate obtained, about 2.5 months at the authorized lab", "Wi-Fi 7 certificate obtained (R1), about 1.5 months later than planned", "EAA compliance"]]
   - ["Launch", ["On sale with the ISP's 10 Gbit/s fibre plan"]]
   - ["Sustain", ["Ongoing software releases", "Wi-Fi mesh performance with the chipset vendor"]]
 links:

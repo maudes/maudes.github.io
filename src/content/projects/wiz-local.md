@@ -25,7 +25,7 @@ challenges:
   - ["Tooling gap for local testing", "Built a lightweight, cloud-independent utility to validate local control commands during PoC and partner integration."]
   - ["Protocol complexity", "Abstracted device types and command flows to simplify UDP-based testing."]
   - ["Maintainability", "Refactored into a modular architecture after leaving, for broader use and long-term maintenance."]
-contributions:
+decisions:
   - ["End-to-end development", "CLI with UDP communication, a test runner and device-type abstraction."]
   - ["Test-driven", "pytest-based automated tests for reliable command execution."]
   - ["Modular architecture", "Reusable modules for new device types and test scenarios."]

@@ -44,6 +44,12 @@
   .tile p { margin: 0; font-size: 14.5px; line-height: 1.6; }
   .tile .num { font: 500 12px 'JetBrains Mono', monospace; color: var(--accent); display: block; margin-bottom: 8px; }
   .tile.win { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 8%, var(--card)), var(--card)); }
+  /* Cards in one row share title and body rows, so titles of 1 to 3 lines no longer push the text out of line. */
+  @supports (grid-template-rows: subgrid) {
+    .cards2, .cards3 { row-gap: 0; margin-bottom: -14px; }
+    .cards2 > .tile, .cards3 > .tile { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; margin-bottom: 14px; align-content: start; }
+    .cards2 > .tile:has(> .num), .cards3 > .tile:has(> .num) { grid-row: span 3; }
+  }
 
   .steps { list-style: none; margin: 0; padding: 0; }
   .steps > li { display: grid; grid-template-columns: 36px 1fr; gap: 16px; position: relative; padding-bottom: 26px; }

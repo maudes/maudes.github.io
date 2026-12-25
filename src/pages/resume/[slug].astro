@@ -89,14 +89,14 @@ const d = project.data;
     {d.contributions.length > 0 && (
       <section class="block">
         <h2>Key contributions</h2>
-        <div class="cards3">{d.contributions.map(([t, x]) => <div class="tile"><h3>{t}</h3><p>{x}</p></div>)}</div>
+        <div class={d.contributions.length % 3 === 1 ? "cards2" : "cards3"}>{d.contributions.map(([t, x]) => <div class="tile"><h3>{t}</h3><p>{x}</p></div>)}</div>
       </section>
     )}
 
     {d.decisions.length > 0 && (
       <section class="block">
         <h2>Design decisions</h2>
-        <div class="cards3">{d.decisions.map(([t, x]) => <div class="tile"><h3>{t}</h3><p>{x}</p></div>)}</div>
+        <div class={d.decisions.length % 3 === 1 ? "cards2" : "cards3"}>{d.decisions.map(([t, x]) => <div class="tile"><h3>{t}</h3><p>{x}</p></div>)}</div>
       </section>
     )}
 
