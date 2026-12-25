@@ -132,7 +132,7 @@ const d = project.data;
         <h2>Gallery</h2>
         <div class="gal">
           {d.gallery.map((g) => (
-            <figure><Image src={resumeImage(g.img)} alt={g.caption} widths={widths.gallery} sizes={sizes.gallery} /><figcaption><b>{g.caption}</b><span>{g.tag}</span></figcaption></figure>
+            <figure class={g.wide ? 'wide' : undefined}><Image src={resumeImage(g.img)} alt={g.caption} widths={g.wide ? widths.hero : widths.gallery} sizes={g.wide ? sizes.hero : sizes.gallery} /><figcaption><b>{g.caption}</b><span>{g.tag}</span></figcaption></figure>
           ))}
         </div>
       </section>
