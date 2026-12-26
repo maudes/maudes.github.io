@@ -84,6 +84,7 @@
   .proj .prose h2:first-child { margin-top: 0; }
   .proj .prose h3 { font-size: 18px; letter-spacing: -0.02em; color: var(--fg); margin: 2em 0 .5em; }
   .proj .prose p { margin: 0 0 1em; }
+  .proj .prose p > img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
   .proj .prose strong { color: var(--fg); font-weight: 600; }
   .proj .prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
   .proj .prose blockquote { margin: 0 0 1.2em; padding: 0; border: 0; font-size: 22px; line-height: 1.45; letter-spacing: -0.02em; color: var(--fg); }

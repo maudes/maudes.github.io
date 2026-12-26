@@ -9,7 +9,7 @@ thumb: mission-reliability-card.webp
 tags: [ai_assisted, ux_prototype, physical_security, alert_triage, iot, device_health]
 glance:
   - ["Role", "Sole PM & product designer"]
-  - ["Period", "Jul 2026 – Present"]
+  - ["Period", "Jun 2026 – Present"]
   - ["Build", "AI-assisted web + PWA prototype"]
   - ["Status", "v3.0 done, v4.0 planning"]
 lead: "A reliability layer for mission-critical connected devices. It asks whether a device will work when the mission depends on it, not just whether it is connected. Detection, verification, recovery and audit run as one workflow, shared by the command center and the officers in the field."
@@ -201,6 +201,21 @@ One alert across the four parties. A field report and a system alert enter the s
 <text class="msg" x="205" y="552">Decision log and metrics updated</text>
 </svg>
 </figure>
+
+## One screen, four versions
+
+The dashboard is the screen that changed most, from a side project workshop in June to the current version.
+
+![The dashboard in four versions: June, a first prototype in Chinese with headline metrics and device tables; July with one card per group; December with solid risk colours; and the current version with quieter text and matching data.](../../assets/resume/mission-reliability-four-versions.webp)
+
+| Version | What changed |
+|---|---|
+| 1 · June | First prototype, from an idea in a side project workshop. Headline metrics, a trends tab and full device tables. A lot to read before knowing where to look |
+| 2 · July | Analytics removed, so the screen answers one question: which group needs me now. One card per group, with filters and the last action |
+| 3 · December | Solid red or amber for risk, white when normal. A 30-minute check-in trace and a link to the verification queue |
+| 4 · Current | Every screen reads the same device data, so the trace and summary now match it. Quieter labels and cards of equal size |
+
+The latest round used the review approach I built while working on [GoJob](/resume/gojob/#reviewing-the-interface): `ui-check` to find what is broken or unnecessary, then `before-after-review` to compare each change with the old screen before accepting it.
 
 ## Building it with AI
 
