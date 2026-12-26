@@ -48,8 +48,12 @@ links:
   - { label: "HealthTally on GitHub", url: "https://github.com/maudes/healthtally" }
   - { label: "Phase 1 demo", url: "https://www.youtube.com/watch?v=vUQTXPYX7bw" }
 gallery:
-  - { img: healthtally_data.webp, caption: "Profile & Settings · export and import as JSON or FHIR", tag: "#phase_2" }
-  - { img: healthtally_v1_goal.webp, caption: "Phase 1, as CarePilot · the goal page", tag: "#phase_1" }
+  - { img: healthtally_v1_home.webp, caption: "Phase 1 · Home was a goal and nothing else", tag: "#phase_1" }
+  - { img: healthtally_v2_home.webp, caption: "Phase 2 · Home shows today at a glance", tag: "#phase_2" }
+  - { img: healthtally_v1_record.webp, caption: "Phase 1 · Daily record, one long form", tag: "#phase_1" }
+  - { img: healthtally_v2_record.webp, caption: "Phase 2 · Records, any day on one screen", tag: "#phase_2" }
+  - { img: healthtally_v1_profile.webp, caption: "Phase 1 · Profile only, no way to export", tag: "#phase_1" }
+  - { img: healthtally_data.webp, caption: "Phase 2 · Settings, with JSON and FHIR export", tag: "#phase_2" }
 ---
 
 ## End to end
