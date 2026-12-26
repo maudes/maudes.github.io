@@ -245,7 +245,8 @@ const groups = [...new Set(projects.map((p) => p.group))];
     .pcard { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; margin-bottom: 16px; }
     .pcard > div { display: contents; }
     .pcard b { padding: 14px 16px 4px; }
-    .ptags { padding: 0 16px 16px; align-self: start; box-sizing: content-box; }
+    /* Bottom space is a margin, not padding: overflow would show a wrapped second line inside padding. */
+    .ptags { padding: 0 16px; margin-bottom: 16px; align-self: start; box-sizing: content-box; }
   }
   .ptags .ai { font-weight: 600; }
 

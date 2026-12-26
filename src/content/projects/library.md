@@ -6,7 +6,7 @@ order: 6.5
 description: "A personal reading log that turns a Notion database into a self-updating static site, and the first product I took from idea to live site with AI."
 cover: library_taste.webp
 thumb: library_card.webp
-tags: [ai_assisted, personal_knowledge, passive_social, notion_api, static_site, github_actions, figma_mcp]
+tags: [ai_assisted, api_integration, ci_cd, notion_api, static_site, github_actions, figma_mcp, passive_social]
 glance:
   - ["Role", "Sole PM, designer & AI-assisted builder"]
   - ["Period", "Oct 2026 – Present"]
