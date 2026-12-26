@@ -95,6 +95,15 @@
   .proj .prose th, .proj .prose td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
   .proj .prose thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
   .proj .prose td:first-child { color: var(--fg); width: 30%; }
+  /* Phones: tighter tables, so four-column ones fit without widening the page */
+  @media (max-width: 760px) {
+    .proj .prose table { font-size: 13.5px; }
+    .proj .prose th, .proj .prose td { padding: 10px 6px; }
+    .proj .prose th:first-child, .proj .prose td:first-child { padding-left: 0; }
+    .proj .prose th:last-child, .proj .prose td:last-child { padding-right: 0; }
+    .proj .prose thead th { font-size: 11px; letter-spacing: .04em; }
+  }
+  @media (max-width: 350px) { .proj .prose table { font-size: 12.5px; } .proj .prose thead th { font-size: 10.5px; letter-spacing: 0; } }
   .proj .prose code { font: 500 .88em 'JetBrains Mono', monospace; background: color-mix(in srgb, var(--accent) 12%, transparent); padding: .15em .4em; border-radius: 6px; }
   .proj .prose .mermaid { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin: 0 0 1.5em; text-align: center; overflow-x: auto; }
   .proj .prose pre {background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; overflow-x: auto; font-size: 13px; line-height: 1.6; }
