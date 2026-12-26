@@ -4,8 +4,8 @@ group: "Built Solo"
 subgroup: "Shipped Tools"
 order: 6
 description: "A local job-search workspace that decides which jobs are worth applying to and tailors the application, without inventing experience. Version 2 of JobLens, rebuilt around what three months of real job hunting taught me."
-cover: gojob_resume.webp
-thumb: gojob_coach_card.webp
+cover: gojob_hero.webp
+thumb: gojob_card.webp
 tags: [ai_assisted, product_iteration, llm_workflow, ai_evals, claude_api, fastapi, nextjs, local_first]
 glance:
   - ["Role", "Sole PM & developer"]
@@ -26,10 +26,10 @@ stack:
   - ["Screens", "Next.js; the screens only draw"]
   - ["Backend", "Python, FastAPI, plus a command line"]
   - ["AI layer", "Claude API: Opus writes and scores, five Haiku auditors check each answer"]
-  - ["Prompts", "16 skill files, one per function"]
+  - ["Prompts", "17 skill files, one per function"]
   - ["Documents", "python-docx, mammoth and pypdf for reading resumes and tracked-change Word output"]
   - ["Data", "One local JSON file; nothing leaves the machine except what is sent to the model"]
-  - ["Quality", "181 backend and 13 web tests, plus evaluation sets of trap cases and planted auditor mistakes"]
+  - ["Quality", "209 backend and 15 web tests, plus evaluation sets of trap cases and planted auditor mistakes"]
   - ["CI & security", "GitHub Actions: tests and dependency audits on every push, audits again weekly, secret scanning"]
 challenges:
   - ["Honesty under pressure to score", "Rewrites may only reword what the resume already shows. Missing numbers become [X%] placeholders marked \"needs confirmation\", never invented figures, tools or titles."]
@@ -48,10 +48,15 @@ phases:
   - ["Real use · three months applying overseas", ["The work moved to resume and cover letter tuning, interviews and networking", "Paid coaching reshaped my story bank and networking approach", "Context was scattered across projects; decided to consolidate"]]
   - ["v2 · GoJob 0.1 → 1.0 (Nov 2026)", ["Five steps on one page, backend rebuilt in Python", "Apply gate, tuning ceiling, traceable results, evaluation set"]]
   - ["Hardening (Nov 2026)", ["Prompts split into skill files", "Command line and subagent runner for use without an API key", "Tests, dependency audit and secret scanning in CI"]]
+  - ["Interface review (Dec 2026)", ["Used it, and found the screens too cluttered", "Built two Claude Code plugins to check the interface and review each change", "Reworked every step: fewer views, the decision first, evidence folded"]]
   - ["Next", ["Run the evaluation sets on every prompt or model change", "Turn real misses from my own search into new eval cases"]]
 gallery:
-  - { img: gojob_networking.webp, caption: "Target JD · networking messages", tag: "#networking" }
-  - { img: gojob_coach.webp, caption: "Interview coach · feedback on one answer", tag: "#story_bank" }
+  - { img: gojob_jd_before.webp, caption: "Before · Target JD, reviews ahead of the fixes", tag: "#before" }
+  - { img: gojob_jd_after.webp, caption: "After · Score, next step, then what to fix", tag: "#after" }
+  - { img: gojob_openings_before.webp, caption: "Before · Find jobs, seven views and long entries", tag: "#before" }
+  - { img: gojob_openings_after.webp, caption: "After · One job list with a status on each row", tag: "#after" }
+  - { img: gojob_tracker_before.webp, caption: "Before · Tracker table with cut-off columns", tag: "#before" }
+  - { img: gojob_tracker_after.webp, caption: "After · One line per application", tag: "#after" }
 links:
   - { label: "GoJob on GitHub", url: "https://github.com/maudes/gojob" }
   - { label: "JobLens v1 on GitHub", url: "https://github.com/maudes/job-hunt-ai" }
@@ -103,7 +108,7 @@ Two ways in, one backend. Every answer passes the layout lock and the audit gate
 <text class="ts" x="340" y="142">Web: /api/* routes · CLI: gojob.cli · one set of task code</text></g>
 <line class="arr" x1="340" y1="160" x2="340" y2="178" marker-end="url(#arch-arrow)"/>
 <g class="skills"><rect x="28" y="180" width="624" height="156" rx="10"/>
-<text class="th" x="340" y="198">Skills · 16 prompt files in backend/gojob/skills/</text>
+<text class="th" x="340" y="198">Skills · 17 prompt files in backend/gojob/skills/</text>
 <text class="ts" x="340" y="216">The task code reads the one file it names, on every call · nothing scans the folder</text>
 <text class="ts" x="340" y="232">Also here: shared rules (used by every role) and the auditor prompt (used by the audit gate)</text></g>
 <g class="purple"><rect x="40" y="248" width="135" height="72" rx="8"/>
@@ -156,7 +161,7 @@ Rules used by several skills, such as the ground rules and work-visa signals, li
 | Shared | `shared-rules`: ground rules, change rules, visa signals, search honesty, language |
 | 1 · Profile | `health-check`, `panel-scorer` |
 | 2 · Find jobs | `scout`, `company-watch`, `networking` |
-| 3 · Target JD | `jd-match`, `panel-scorer`, `fine-tune`, `cover-letter`, `interview-prep`, `networking`, `one-pager` |
+| 3 · Target JD | `jd-match`, `panel-scorer`, `fine-tune`, `cover-reason`, `cover-letter`, `interview-prep`, `networking`, `one-pager` |
 | 5 · Interview coach | `interview-coach`, `coach-question`, `coach-feedback`, `coach-report` |
 | Every answer | `auditor`: one focus per auditor, five in all |
 
@@ -210,3 +215,22 @@ stateDiagram-v2
 ## Building it with AI
 
 GoJob was built with Claude Code. I owned the product decisions: what each step should produce, the honesty rules, the apply and tuning gates, and the trap cases that test them. Claude wrote most of the code and tests against those rules, and every change went through the test suite and my review before it was committed.
+
+## Reviewing the interface
+
+Once I used GoJob myself, the interface was too cluttered to work with. I built two Claude Code plugins, one to find the problems and one to review each fix, and used them to rework every step.
+
+| Plugin | What it does |
+|---|---|
+| `ui-check` | Measures screens at several widths for cut-off text, overlaps and sideways scrolling, checks fonts, spacing and components across the whole product, and lists what to remove. It reports first and waits for me to choose. |
+| `before-after-review` | Captures a screen before and after a change with the same data, boxes every difference, and waits for my review before anything is committed. |
+
+The same sample data on the old and new screens:
+
+| Screen | Before | After |
+|---|---|---|
+| Target JD | 485 words, with reviews and metrics ahead of the fixes | 178 words: score, next step, then what to fix |
+| Find jobs | Seven views, with openings and wish list kept apart | Three views and one job list |
+| Tracker | A ten-column table with cut-off text | One line per application, details open below |
+
+The gallery shows all three. Every screen on this page uses a fictional candidate and sample data.
