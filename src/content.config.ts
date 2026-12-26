@@ -34,6 +34,10 @@ const projects = defineCollection({
     links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
     linkNote: z.string().optional(),
     video: z.string().optional(),
+    compare: z.object({
+      labels: pair,
+      items: z.array(z.object({ title: z.string(), note: z.string(), before: z.string(), after: z.string() })),
+    }).optional(),
     gallery: z.array(z.object({ img: z.string(), caption: z.string(), tag: z.string(), wide: z.boolean().default(false) })).default([]),
   }),
 });

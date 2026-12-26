@@ -50,13 +50,12 @@ phases:
   - ["Hardening (Nov 2026)", ["Prompts split into skill files", "Command line and subagent runner for use without an API key", "Tests, dependency audit and secret scanning in CI"]]
   - ["Interface review (Dec 2026)", ["Used it, and found the screens too cluttered", "Built two Claude Code plugins to check the interface and review each change", "Reworked every step: fewer views, the decision first, evidence folded"]]
   - ["Next", ["Run the evaluation sets on every prompt or model change", "Turn real misses from my own search into new eval cases"]]
-gallery:
-  - { img: gojob_jd_before.webp, caption: "Before · Target JD, reviews ahead of the fixes", tag: "#before" }
-  - { img: gojob_jd_after.webp, caption: "After · Score, next step, then what to fix", tag: "#after" }
-  - { img: gojob_openings_before.webp, caption: "Before · Find jobs, seven views and long entries", tag: "#before" }
-  - { img: gojob_openings_after.webp, caption: "After · One job list with a status on each row", tag: "#after" }
-  - { img: gojob_tracker_before.webp, caption: "Before · Tracker table with cut-off columns", tag: "#before" }
-  - { img: gojob_tracker_after.webp, caption: "After · One line per application", tag: "#after" }
+compare:
+  labels: ["Before", "After"]
+  items:
+    - { title: "Target JD", note: "Reviews used to sit ahead of the fixes. Now: score, next step, then what to fix.", before: gojob_jd_before.webp, after: gojob_jd_after.webp }
+    - { title: "Find jobs", note: "Seven views and long entries became one job list with a status on each row.", before: gojob_openings_before.webp, after: gojob_openings_after.webp }
+    - { title: "Tracker", note: "A table with cut-off columns became one line per application.", before: gojob_tracker_before.webp, after: gojob_tracker_after.webp }
 links:
   - { label: "GoJob on GitHub", url: "https://github.com/maudes/gojob" }
   - { label: "JobLens v1 on GitHub", url: "https://github.com/maudes/job-hunt-ai" }

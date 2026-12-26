@@ -47,13 +47,12 @@ phases:
 links:
   - { label: "HealthTally on GitHub", url: "https://github.com/maudes/healthtally" }
   - { label: "Phase 1 demo", url: "https://www.youtube.com/watch?v=vUQTXPYX7bw" }
-gallery:
-  - { img: healthtally_v1_home.webp, caption: "Phase 1 · Home was a goal and nothing else", tag: "#phase_1" }
-  - { img: healthtally_v2_home.webp, caption: "Phase 2 · Home shows today at a glance", tag: "#phase_2" }
-  - { img: healthtally_v1_record.webp, caption: "Phase 1 · Daily record, one long form", tag: "#phase_1" }
-  - { img: healthtally_v2_record.webp, caption: "Phase 2 · Records, any day on one screen", tag: "#phase_2" }
-  - { img: healthtally_v1_profile.webp, caption: "Phase 1 · Profile only, no way to export", tag: "#phase_1" }
-  - { img: healthtally_data.webp, caption: "Phase 2 · Settings, with JSON and FHIR export", tag: "#phase_2" }
+compare:
+  labels: ["Phase 1", "Phase 2"]
+  items:
+    - { title: "Home", note: "Home was a goal and nothing else. Now it shows today at a glance.", before: healthtally_v1_home.webp, after: healthtally_v2_home.webp }
+    - { title: "Daily record", note: "One long form became Records: any day on one screen.", before: healthtally_v1_record.webp, after: healthtally_v2_record.webp }
+    - { title: "Profile and data", note: "A profile with no way to export became Settings with JSON and FHIR export.", before: healthtally_v1_profile.webp, after: healthtally_data.webp }
 ---
 
 ## End to end

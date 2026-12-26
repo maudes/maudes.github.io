@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import { resumeImage, sizes, widths } from '../lib/images';
+
+interface Props {
+  items: { title: string; note: string; before: string; after: string }[];
+  labels: [string, string];
+}
+const { items, labels } = Astro.props;
+---
+<div class="cmp-list">
+  {items.map((c, i) => (
+    <figure class="cmp">
+      <div class="cmp-switch" role="radiogroup" aria-label={`${c.title}: version shown`}>
+        <label><input type="radio" name={`cmp-${i}`} value="before" />{labels[0]}</label>
+        <label><input type="radio" name={`cmp-${i}`} value="after" checked />{labels[1]}</label>
+      </div>
+      <div class="cmp-stage">
+        {(['before', 'after'] as const).map((side, s) => (
+          <a class={`cmp-${side}`} href={resumeImage(c[side]).src} target="_blank" title="Open full size">
+            <Image src={resumeImage(c[side])} alt={`${c.title}, ${labels[s]}`} widths={widths.hero} sizes={sizes.hero} />
+          </a>
+        ))}
+      </div>
+      <figcaption><b>{c.title}</b><span>{c.note}</span></figcaption>
+    </figure>
+  ))}
+</div>

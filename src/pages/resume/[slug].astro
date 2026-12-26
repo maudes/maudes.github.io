@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Mermaid from '../../components/Mermaid.astro';
+import Compare from '../../components/Compare.astro';
 import { Image } from 'astro:assets';
 import '../../styles/project.css';
 import { resumeImage, sizes, widths } from '../../lib/images';
@@ -126,6 +127,13 @@ const d = project.data;
     )}
 
     <div class="prose"><Content /></div>
+
+    {d.compare && (
+      <section class="block">
+        <h2>Gallery</h2>
+        <Compare items={d.compare.items} labels={d.compare.labels} />
+      </section>
+    )}
 
     {d.gallery.length > 0 && (
       <section class="block">
