@@ -16,7 +16,7 @@ lead: "My whole job search in one local workspace, from a resume health check to
 why:
   title: "Why a second version?"
   body:
-    - "JobLens v1 solved the problem I thought I had: deciding whether a job was a fit. It scraped the job description, compared it with my CV and logged the result to Google Sheets, cutting time-to-track from 10 minutes to under 30 seconds per job."
+    - "JobLens v1 solved the problem I thought I had: deciding whether a job was a fit. I pasted a link, it parsed the job description and analysed it against my CV, and one click logged the result to a Google Sheet, cutting time-to-track from 10 minutes to under 30 seconds per job."
     - "Three months of applying overseas showed me where the time really went: fine-tuning my resume and cover letter for each role, preparing interview stories, and networking. Interviewing and networking abroad were the parts I knew least and leaned on AI for most, so they ran in separate Claude Projects alongside v1. After paid career coaching, I reworked my story bank and networking approach."
     - "By then v1 was a small part of the workflow, and the real work was spread across several projects, each with its own copy of my resume and stories. GoJob brings it all into one place with one source of truth."
 callout:
@@ -44,7 +44,7 @@ decisions:
   - ["Why two ways to answer, one set of rules?", "Code decides what to ask and whether an answer passes. Only who answers changes: the Claude API, or Claude Code subagents for people without an API key."]
   - ["Why treat privacy as a design rule?", "Resumes are personal data: one local file, no account, subagent runs in a git-ignored folder, and a pushed API key is blocked."]
 phases:
-  - ["v1 · JobLens (Mar 2026)", ["Scrape the JD, compare it with my CV, sync to Google Sheets", "FastAPI, Streamlit and Gemini; time-to-track down to under 30 seconds"]]
+  - ["v1 · JobLens (Mar 2026)", ["Paste a link, parse the JD, analyse it against my CV, log it to Google Sheets", "FastAPI, Streamlit and Gemini; time-to-track down to under 30 seconds"]]
   - ["Real use · three months applying overseas", ["The work moved to resume and cover letter tuning, interviews and networking", "Paid coaching reshaped my story bank and networking approach", "Context was scattered across projects; decided to consolidate"]]
   - ["v2 · GoJob 0.1 → 1.0 (Nov 2026)", ["Five steps on one page, backend rebuilt in Python", "Apply gate, tuning ceiling, traceable results, evaluation set"]]
   - ["Hardening (Nov 2026)", ["Prompts split into skill files", "Command line and subagent runner for use without an API key", "Tests, dependency audit and secret scanning in CI"]]
